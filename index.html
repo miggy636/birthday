@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aunt Mercy ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#000;
+color:#fff;
+height:100vh;
+}
+
+#loading{
+position:fixed;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+#loading h1{
+color:#00ff88;
+font-size:34px;
+margin-bottom:20px;
+}
+
+.progress{
+width:320px;
+height:16px;
+background:#222;
+border-radius:50px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00ff88,#00ffee);
+transition:.08s;
+}
+
+#warning{
+display:none;
+position:absolute;
+width:100%;
+height:100%;
+background:black;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-size:40px;
+color:red;
+animation:shake .12s infinite;
+}
+
+@keyframes shake{
+
+0%{transform:translateX(-4px);}
+25%{transform:translateX(4px);}
+50%{transform:translateX(-4px);}
+75%{transform:translateX(4px);}
+100%{transform:translateX(-4px);}
+
+}
+
+#main{
+
+display:none;
+height:100%;
+width:100%;
+position:relative;
+background:
+linear-gradient(180deg,#06142d,#000);
+
+overflow:hidden;
+
+}
+
+h1{
+
+text-align:center;
+margin-top:35px;
+font-size:55px;
+color:gold;
+text-shadow:0 0 25px gold;
+
+}
+
+.message{
+
+text-align:center;
+width:90%;
+max-width:800px;
+margin:20px auto;
+font-size:22px;
+line-height:1.8;
+
+}
+
+.gallery{
+
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:20px;
+flex-wrap:wrap;
+
+}
+
+.gallery img{
+
+width:280px;
+height:380px;
+object-fit:cover;
+border-radius:25px;
+border:6px solid gold;
+box-shadow:0 0 35px gold;
+animation:float 5s ease-in-out infinite;
+
+}
+
+.gallery img:nth-child(2){
+
+animation-delay:2s;
+
+}
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-20px);
+}
+
+}
+
+.balloon{
+
+position:absolute;
+bottom:-200px;
+width:90px;
+height:120px;
+border-radius:50%;
+opacity:.95;
+
+animation:rise linear infinite;
+
+}
+
+.balloon::after{
+
+content:"";
+position:absolute;
+left:45px;
+top:120px;
+width:2px;
+height:120px;
+background:white;
+
+}
+
+@keyframes rise{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(-140vh);
+}
+
+}
+
+.sparkle{
+
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 15px white;
+
+animation:twinkle 2s infinite;
+
+}
+
+@keyframes twinkle{
+
+50%{
+opacity:.2;
+transform:scale(.2);
+}
+
+}
+
+button{
+
+display:block;
+margin:40px auto;
+padding:18px 50px;
+font-size:24px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,gold,#ffcc00);
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 30px gold;
+
+}
+
+#letter{
+
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:black;
+padding:40px;
+border-radius:25px;
+width:90%;
+max-width:650px;
+text-align:center;
+font-size:22px;
+line-height:1.8;
+box-shadow:0 0 50px gold;
+z-index:1000;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading">
+
+<h1>Initializing...</h1>
+
+<div class="progress">
+
+<div class="bar" id="bar"></div>
+
+</div>
+
+</div>
+
+<div id="warning">
+
+<div>⚠ DEVICE LOCKED ⚠</div>
+
+<div style="font-size:22px;margin-top:15px;">
+Do NOT close this page...
+</div>
+
+</div>
+
+<div id="main">
+
+<h1>🎉 Happy Birthday Aunt Mercy 🎉</h1>
+
+<div class="message">
+
+May God bless you with joy, good health,
+peace, success and many more wonderful years.
+
+Today is your day.
+
+Enjoy every moment. ❤️
+
+</div>
+
+<div class="gallery">
+
+<img src="mercy1.jpg">
+
+<img src="mercy2.jpg">
+
+</div>
+
+<button onclick="openGift()">
+
+🎁 Open Your Gift
+
+</button>
+
+<div id="letter">
+
+<h2>Happy Birthday Aunt Mercy ❤️</h2>
+<p>
+
+Thank you for always being kind,
+loving and inspiring.
+
+May God continue to bless
+every step you take and fill
+your life with happiness.
+
+Have an amazing birthday!
+
+❤️ We Love You ❤️
+
+</p>
+
+<button onclick="closeLetter()">
+
+Close ❤️
+
+</button>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+
+let progress=0;
+
+let loader=setInterval(()=>{
+
+progress++;
+
+document.getElementById("bar").style.width=progress+"%";
+
+if(progress>=100){
+
+clearInterval(loader);
+
+document.getElementById("loading").style.display="none";
+
+document.getElementById("warning").style.display="flex";
+
+setTimeout(()=>{
+
+document.getElementById("warning").innerHTML="<h1 style='color:white;'>😂 GOT YOU!</h1>";
+
+},1800);
+
+setTimeout(()=>{
+
+document.getElementById("warning").style.display="none";
+
+document.getElementById("main").style.display="block";
+
+celebrate();
+
+},3200);
+
+}
+
+},45);
+
+function celebrate(){
+
+confetti({
+particleCount:250,
+spread:360,
+origin:{y:.6}
+});
+
+setInterval(()=>{
+
+confetti({
+particleCount:15,
+spread:90,
+origin:{
+x:Math.random(),
+y:0
+}
+});
+
+},700);
+
+for(let i=0;i<25;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.background=
+`hsl(${Math.random()*360},90%,65%)`;
+
+b.style.animationDuration=
+(8+Math.random()*6)+"s";
+
+document.getElementById("main").appendChild(b);
+
+}
+
+for(let i=0;i<120;i++){
+
+let s=document.createElement("div");
+
+s.className="sparkle";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDelay=Math.random()*2+"s";
+
+document.getElementById("main").appendChild(s);
+
+}
+
+fireworks();
+
+}
+
+function fireworks(){
+
+setInterval(()=>{
+
+confetti({
+
+particleCount:120,
+
+angle:60,
+
+spread:80,
+
+origin:{x:0}
+
+});
+
+confetti({
+
+particleCount:120,
+
+angle:120,
+
+spread:80,
+
+origin:{x:1}
+
+});
+
+},2500);
+
+}
+  function openGift(){
+
+document.getElementById("letter").style.display="block";
+
+confetti({
+particleCount:500,
+spread:360,
+origin:{y:.5}
+});
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="100vh";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+heart.style.zIndex="999";
+heart.style.animation=
+"heartFloat "+(4+Math.random()*4)+"s linear forwards";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+}
+
+function closeLetter(){
+
+document.getElementById("letter").style.display="none";
+
+}
+
+const style=document.createElement("style");
+
+style.innerHTML=`
+
+@keyframes heartFloat{
+
+0%{
+
+transform:translateY(0) scale(1);
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) scale(1.8);
+opacity:0;
+
+}
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+// Optional music
+const music=new Audio("music.mp3");
+music.loop=true;
+
+document.body.addEventListener("click",()=>{
+
+music.play().catch(()=>{});
+
+},{once:true});
+
+</script>
+
+</body>
+</html>
